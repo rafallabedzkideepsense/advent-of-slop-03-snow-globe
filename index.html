@@ -1,22 +1,167 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>My Advent of AI Slop entry</title>
-    <meta name="description" content="Made for Advent of AI Slop, December 2026." />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="My Advent of AI Slop entry" />
-    <meta property="og:description" content="Made for Advent of AI Slop, December 2026." />
-    <meta property="og:url" content="%VITE_SITE_URL%/" />
-    <meta property="og:image" content="%VITE_SITE_URL%/preview.png" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <script type="module" src="./src/badge.ts"></script>
-    <script type="module" src="./src/main.ts"></script>
-  </head>
-  <body>
-    <!-- day: the day of December this was made for, 1 to 24. name: the title of that day. -->
-    <advent-badge day="1" name="Living fishtank"></advent-badge>
-    <main id="app"></main>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101f1b">
+  <meta name="description" content="Draw a fish, knit an outrageous sweater, and recover its buttons in a snowy Warsaw puzzle.">
+  <title>Snowglobe Aquarium</title>
+  <link rel="canonical" href="%VITE_SITE_URL%/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Snowglobe Aquarium">
+  <meta property="og:description" content="Shake a miniature Warsaw snow globe and slide a fish across the ice in this Day 3 Advent of AI Slop puzzle.">
+  <meta property="og:url" content="%VITE_SITE_URL%/">
+  <meta property="og:image" content="%VITE_SITE_URL%/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Snowglobe Aquarium showing the Warsaw snow globe and the Old Town puzzle.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="./style.css">
+  <script vite-ignore defer src="./puzzle.js"></script>
+  <script vite-ignore defer src="./art.js"></script>
+  <script vite-ignore defer src="./game.js"></script>
+  <script vite-ignore defer src="./studio.js"></script>
+  <script type="module">
+    if (location.protocol !== "file:") import("./src/badge.ts");
+  </script>
+</head>
+<body>
+  <advent-badge day="3" name="Snow globe"></advent-badge>
+  <header class="top wrap">
+    <div class="wordmark"><span class="brand-mark" aria-hidden="true">❄</span><span class="wordmark-name">Snowglobe Aquarium</span></div>
+    <nav class="screen-nav" aria-label="Game screens">
+      <button type="button" data-screen="play-view" aria-controls="play-view" aria-pressed="true">Play</button>
+      <button type="button" data-screen="tank-view" aria-controls="tank-view" aria-pressed="false">Fishtank</button>
+      <button type="button" data-screen="sweater-view" aria-controls="sweater-view" aria-pressed="false">Sweaters</button>
+    </nav>
+  </header>
+  <main class="wrap">
+    <section id="play-view" aria-labelledby="page-title">
+      <header class="page-title">
+        <p class="eyebrow location"><span></span> Warsaw, Poland</p>
+        <h1 id="page-title">Snowglobe <i>Aquarium</i></h1>
+        <p>Swipe the globe or use the arrow keys to recover your fish’s missing buttons.</p>
+      </header>
+      <div class="play-layout">
+        <section class="stage" aria-label="Interactive Warsaw snow globe">
+          <span class="stage-star star-left" aria-hidden="true">✦</span>
+          <span class="stage-star star-right" aria-hidden="true">✧</span>
+          <div class="globe" id="globe">
+            <div class="glass" id="glass">
+              <canvas id="snow" class="snow" width="540" height="540" aria-hidden="true"></canvas>
+              <div id="board" class="board" role="img" aria-label="Puzzle board"></div>
+            </div>
+            <div class="pedestal" aria-hidden="true"><span>❄</span> WARSAW <span>❄</span></div>
+          </div>
+          <button class="shake" id="shake" type="button"><span aria-hidden="true">❄</span> Shake snow</button>
+          <div class="result" id="result" hidden>
+            <div class="result-card">
+              <div class="result-star" aria-hidden="true">✷</div>
+              <h2 id="result-title"></h2>
+              <canvas id="result-knit" width="224" height="172" role="img" aria-label="Repaired Christmas sweater"></canvas>
+              <p id="result-description"></p>
+              <button class="primary" id="advance" type="button"></button>
+            </div>
+          </div>
+        </section>
+        <aside class="panel" aria-labelledby="level-title">
+          <p class="eyebrow" id="stage-count">Stage 1 of 3</p>
+          <h2 id="level-title">Old Town</h2>
+          <p id="level-description" class="level-description">Learn how the fish slides across the ice.</p>
+          <div class="progress-card">
+            <canvas id="knit-mini" class="knit-mini" width="64" height="48" aria-label="Christmas sweater" role="img"></canvas>
+            <div>
+              <p class="progress-label">Sweater buttons</p>
+              <div id="button-progress" class="button-progress" role="img" aria-label="0 of 3 buttons recovered">
+                <span class="sew-dot"></span><span class="sew-dot"></span><span class="sew-dot"></span>
+              </div>
+            </div>
+            <div class="move-count"><strong id="moves">0</strong><span>Moves</span></div>
+          </div>
+          <p class="instruction">Slide until you hit ice or the edge. Pick up all three buttons to open the exit.</p>
+          <div class="controls">
+            <div class="dpad" role="group" aria-label="Tilt the globe">
+              <button type="button" class="dir up" data-direction="up" aria-label="Tilt up">↑</button>
+              <button type="button" class="dir left" data-direction="left" aria-label="Tilt left">←</button>
+              <button type="button" class="dir down" data-direction="down" aria-label="Tilt down">↓</button>
+              <button type="button" class="dir right" data-direction="right" aria-label="Tilt right">→</button>
+            </div>
+            <p class="control-help">Arrow keys, WASD, or swipe the globe</p>
+          </div>
+          <div class="actions">
+            <button type="button" id="undo" disabled>Undo</button>
+            <button type="button" id="restart">Restart</button>
+            <button type="button" id="hint" aria-pressed="false">Hint</button>
+          </div>
+          <p id="notice" class="notice" role="status" aria-live="polite"></p>
+        </aside>
+      </div>
+    </section>
+    <section id="tank-view" aria-labelledby="tank-title" hidden>
+      <header class="page-title">
+        <h1 id="tank-title">Living <i>fishtank</i></h1>
+        <p>Draw a fish, watch it swim, then choose who gets to brave the snow globe.</p>
+      </header>
+      <div class="studio-layout">
+        <section class="tank" aria-label="Aquarium">
+          <div class="tank-window" aria-hidden="true">
+            <span class="tank-floor"></span>
+            <span class="tank-plant"></span><span class="tank-plant right-plant"></span>
+            <span class="bubble" style="--x: 19%; --size: 12px; --delay: -2s"></span>
+            <span class="bubble" style="--x: 23%; --size: 7px; --delay: -3.2s"></span>
+            <span class="bubble" style="--x: 54%; --size: 8px; --delay: -.3s"></span>
+            <span class="bubble" style="--x: 84%; --size: 10px; --delay: -1s"></span>
+            <span class="bubble" style="--x: 80%; --size: 7px; --delay: -2.6s"></span>
+            <div class="tank-fish" id="tank-fish"></div>
+          </div>
+          <div class="tank-controls">
+            <p>Choose your puzzle fish</p>
+            <div id="fish-choices" class="fish-choices" role="group" aria-label="Choose your puzzle fish"></div>
+            <p id="fish-status" class="fish-status" role="status">Goldie is ready to play.</p>
+          </div>
+        </section>
+        <section class="panel studio-panel" aria-labelledby="draw-title">
+          <h2 id="draw-title">Draw a fish</h2>
+          <p>Paint a fish from scratch or start with Goldie.</p>
+          <div id="drawing-frame" class="drawing-frame">
+            <canvas id="draft" width="256" height="256" tabindex="0" aria-label="16 by 16 fish drawing grid" aria-describedby="drawing-help"></canvas>
+            <span class="drawing-cursor" aria-hidden="true"></span>
+          </div>
+          <div id="fish-palette" class="palette" role="group" aria-label="Paint colors"></div>
+          <div class="studio-actions">
+            <button type="button" class="secondary" id="eraser" aria-pressed="false">Erase</button>
+            <button type="button" class="secondary" id="clear-draft" disabled>Clear</button>
+            <button type="button" class="secondary" id="starter-fish">Use Goldie</button>
+            <button type="button" class="primary" id="add-fish" disabled>Add to tank</button>
+          </div>
+          <p id="drawing-help" class="secondary-help">On the keyboard, use arrows to move and Space to paint.</p>
+        </section>
+      </div>
+    </section>
+    <section id="sweater-view" aria-labelledby="sweater-title" hidden>
+      <header class="page-title">
+        <h1 id="sweater-title">Ugly <i>sweaters</i></h1>
+        <p>Roll a color, pattern, and questionable motif for your fish’s Christmas sweater.</p>
+      </header>
+      <div class="studio-layout">
+        <div class="knit-stage">
+          <canvas id="studio-knit" width="560" height="430" role="img" aria-label="Tinsel Emergency"></canvas>
+        </div>
+        <section class="panel studio-panel" aria-labelledby="design-name">
+          <p class="eyebrow">Current sweater</p>
+          <h2 id="design-name" class="design-name" aria-live="polite">Tinsel Emergency</h2>
+          <p id="design-description" class="design-description"></p>
+          <div class="studio-actions">
+            <button class="primary" type="button" id="roll-knit">Roll a sweater</button>
+            <button class="secondary" type="button" id="play-knit">Play with this sweater</button>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap foot">
+    <span>Made for <a href="https://advent-of-slop.quesma.com/">Advent of AI Slop</a></span>
+    <span><a href="https://advent-of-slop.quesma.com/day/1/">Living fishtank</a> · <a href="https://advent-of-slop.quesma.com/day/2/">Ugly sweater</a> · <a href="https://advent-of-slop.quesma.com/day/3/">Snow globe</a></span>
+  </footer>
+</body>
 </html>

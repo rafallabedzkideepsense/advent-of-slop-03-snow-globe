@@ -1,32 +1,28 @@
-# My Advent of AI Slop entry
+# Snowglobe Aquarium
 
-A template for [Advent of AI Slop](https://advent-of-slop.quesma.com): one small web page a day, 1 to 24 December
-2026, built with any AI tool and published on your own GitHub Pages. One copy of this template per day.
+A browser puzzle about a fish, a Christmas sweater and a shakeable miniature of Warsaw. Tilt the globe to slide across the ice, recover every button and reach the exit. Draw swimming fish in the tank and roll a new sweater between rounds.
 
-1. **Use this template** (the green button above) to make your own copy. Owner: you. Visibility: public. Name: the
-   one shown behind the day's door, such as `advent-of-slop-01-living-fishtank`.
-2. Switch on publishing, as below.
-3. Tell your coding agent what you want to build, and give it the instructions shown next to the day's idea.
+[Play on GitHub Pages](https://rafallabedzkideepsense.github.io/advent-of-slop-03-snow-globe/) · [Advent of AI Slop Day 3](https://advent-of-slop.quesma.com/day/3/)
 
-## Publishing
+## Run locally
 
-Every push to `main` publishes the page at `https://<you>.github.io/<repository>/`. GitHub needs it switched on
-once per repository:
-
-- **Settings > Pages > Source: GitHub Actions**
-- or, with the GitHub CLI: `gh api -X POST "repos/{owner}/{repo}/pages" -f build_type=workflow`
-
-If a "Publish" run failed before that, open it in the **Actions** tab and press **Re-run all jobs**.
-
-## More
-
-Step by step, from no GitHub account at all: [how to start](https://advent-of-slop.quesma.com/start/).
-
-It is Vite and TypeScript with pnpm, and a workflow that publishes every push to `main`. What you build is yours
-to choose. Details for you and your agent: [AGENTS.md](AGENTS.md).
+Open `index.html` from disk for standalone play. The contest badge and sharing metadata are part of the Vite website build.
 
 ```sh
-pnpm install
-pnpm dev      # http://localhost:5173/
+pnpm install --frozen-lockfile
+pnpm dev
+pnpm test
 pnpm build
 ```
+
+The `Publish` workflow deploys `dist/` to GitHub Pages when `main` receives a push. In the repository's Pages settings, select **GitHub Actions** as the publishing source.
+
+## Sources
+
+- The [Advent of AI Slop template](https://github.com/QuesmaOrg/advent-of-slop-template) supplies the official badge, build configuration and Pages workflow.
+- The [Warsaw illustration](assets/warsaw.jpg) was generated for the game in OpenAI ImageGen. The visual reference is an imagined winter postcard featuring the Palace of Culture and Science, the Old Town and the Vistula.
+- The fish sprites, knit patterns, puzzle boards and game code were made for this entry. The [sharing image](public/preview.png) is a screenshot of the running game.
+
+## How it was made
+
+OpenAI GPT-6 worked in the Codex desktop coding agent. The Codex goal tracker recorded 298,489 tokens for the original game development. That count covers the original game goal and excludes the later Day 3 packaging and deployment.
